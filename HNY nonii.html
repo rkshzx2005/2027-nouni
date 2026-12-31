@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2027 — Happy New Year Bby</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo (Arabic) & Playfair Display (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Color tokens — dreamy baby pink, blush pink, pearl white & soft rose-wine/burgundy accents (NO purple) */
+        :root {
+            --baby-pink: #ffe4ec;
+            --blush-pink: #ffd1df;
+            --rose-petal: #f7a8be;
+            --rose-bright: #ec7fa0;
+            --burgundy-accent: #7a213b;
+            --burgundy-deep: #521326;
+            --white-card: rgba(255, 253, 254, 0.88);
+            --text-main: #4a1727;
+            --text-soft: #8c485c;
+            --border-pink: rgba(236, 127, 160, 0.35);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: 'Cairo', sans-serif;
+            background:
+                radial-gradient(circle at 12% 16%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+                radial-gradient(circle at 86% 18%, rgba(255, 209, 223, 0.85) 0%, transparent 48%),
+                radial-gradient(circle at 50% 90%, rgba(247, 168, 190, 0.55) 0%, transparent 55%),
+                linear-gradient(155deg, #fff5f8 0%, #ffe6ee 45%, #ffd9e5 100%);
+            color: var(--text-main);
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Background canvas for delicate pink petals, hearts & sparkles */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Soft dreamy baby-pink & pearl ambient glows */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.55;
+            z-index: 0;
+            pointer-events: none;
+            animation: driftGlow 14s infinite alternate ease-in-out;
+        }
+        .glow-1 { width: 380px; height: 380px; background: #ffb8cd; top: -90px; right: -60px; }
+        .glow-2 { width: 340px; height: 340px; background: #ffffff; bottom: -70px; left: -50px; opacity: 0.8; animation-delay: -6s; }
+        .glow-3 { width: 260px; height: 260px; background: #f9c6d6; top: 42%; left: 12%; opacity: 0.5; animation-delay: -10s; }
+
+        @keyframes driftGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, -28px) scale(1.1); }
+        }
+
+        /* Screen 1: Soft Blush Glassmorphism Opening Gate */
+        .gate-card {
+            background: rgba(255, 250, 252, 0.62);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 24px 60px rgba(201, 102, 134, 0.22),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+
+        /* Screen 2: Dreamy Pearl-White & Blush Letter Card */
+        .letter-card {
+            background: var(--white-card);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 28px 70px rgba(186, 86, 118, 0.2),
+                0 0 0 1px var(--border-pink);
+            animation: cardReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes cardReveal {
+            0% { opacity: 0; transform: translateY(28px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Pulsing glow for primary gate button */
+        .open-btn {
+            background: linear-gradient(135deg, #9e2d4f 0%, #c94e74 52%, #ec7fa0 100%);
+            color: #fff9fb;
+            box-shadow: 0 14px 32px rgba(158, 45, 79, 0.3), 0 0 0 0 rgba(236, 127, 160, 0.55);
+            animation: softPulse 2.4s infinite;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .open-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 14px 32px rgba(158, 45, 79, 0.3), 0 0 0 0 rgba(236, 127, 160, 0.5); }
+            70% { box-shadow: 0 14px 32px rgba(158, 45, 79, 0.3), 0 0 0 20px rgba(236, 127, 160, 0); }
+            100% { box-shadow: 0 14px 32px rgba(158, 45, 79, 0.3), 0 0 0 0 rgba(236, 127, 160, 0); }
+        }
+
+        /* Soft Baby-Pink & White Bordered English Quote Card */
+        .en-callout {
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.95) 0%, rgba(255, 250, 252, 0.98) 100%);
+            border-left: 4px solid var(--rose-bright);
+            border-top: 1px solid rgba(255, 255, 255, 0.9);
+            border-right: 1px solid rgba(236, 127, 160, 0.28);
+            border-bottom: 1px solid rgba(236, 127, 160, 0.28);
+            box-shadow: 0 10px 26px rgba(229, 122, 153, 0.12);
+            color: var(--burgundy-deep);
+        }
+
+        /* Interactive Buttons */
+        .btn-love {
+            background: linear-gradient(135deg, #8f2242 0%, #c94c72 52%, #ef87a7 100%);
+            color: #ffffff;
+            box-shadow: 0 12px 26px rgba(143, 34, 66, 0.26);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-love:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(143, 34, 66, 0.34);
+        }
+        .btn-love:active { transform: scale(0.96); }
+
+        .btn-hate {
+            background: #fff2f6;
+            color: var(--burgundy-accent);
+            border: 1.5px solid #f2aec2;
+            box-shadow: 0 6px 18px rgba(201, 102, 134, 0.12);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn-hate:hover {
+            background: #ffe3ec;
+            transform: translateY(-2px);
+        }
+        .btn-hate:active { transform: scale(0.96); }
+
+        /* Floating tap hearts */
+        .tap-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            font-size: 24px;
+            animation: heartRise 1.35s ease-out forwards;
+            text-shadow: 0 0 12px rgba(236, 127, 160, 0.65);
+        }
+
+        @keyframes heartRise {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+            55% { transform: translate(-50%, -95px) scale(1.22); opacity: 0.92; }
+            100% { transform: translate(-50%, -155px) scale(0.88); opacity: 0; }
+        }
+
+        /* Subtle reaction message animation */
+        .reaction-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Cute end sticker */
+        .end-sticker {
+            max-width: 190px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 16px auto 8px;
+            border-radius: 16px;
+        }
+
+        /* Delicate floating Play/Pause music button */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 40;
+            background: rgba(255, 250, 252, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(236, 127, 160, 0.45);
+            color: var(--burgundy-accent);
+            box-shadow: 0 8px 22px rgba(201, 102, 134, 0.22);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .music-btn:hover {
+            transform: scale(1.06);
+            background: #fff0f5;
+        }
+        .music-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Gentle scrollbar for compact portrait view */
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(236, 127, 160, 0.45);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 md:p-8 relative">
+
+    <!-- Ambient blush glows -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Animated canvas for rose petals, sparkles & confetti burst -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Background Audio Player (place song.mp3 in the same folder) -->
+    <audio id="bgMusic" src="song.mp3" preload="auto" loop></audio>
+
+    <!-- Floating Play/Pause Music Button (visible inside letter view) -->
+    <button id="music-toggle" type="button" aria-label="Toggle music"
+        class="music-btn hidden items-center justify-center w-12 h-12 rounded-full text-xl cursor-pointer">
+        🎵
+    </button>
+
+    <!-- ==========================================
+         SCREEN 1: OPENING GATE
+    =========================================== -->
+    <main id="intro-screen" class="relative z-10 w-full max-w-2xl transition-all duration-500">
+        <div class="gate-card rounded-[2rem] px-6 sm:px-12 py-14 sm:py-20 text-center">
+            <h1 dir="ltr" class="font-playfair italic font-semibold text-3xl sm:text-5xl text-[#7a213b] leading-snug mb-10 tracking-wide">
+                To the prettiest girl in the entire universe 💕
+            </h1>
+
+            <button id="open-btn" type="button" dir="ltr"
+                class="open-btn inline-flex items-center justify-center px-9 sm:px-12 py-4 sm:py-5 rounded-full font-playfair font-bold text-lg sm:text-2xl tracking-wide cursor-pointer">
+                Happy new year 🥹💘
+            </button>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         SCREEN 2: THE LETTER CARD
+    =========================================== -->
+    <main id="message-screen" class="relative z-10 hidden w-full max-w-4xl max-h-[94dvh] overflow-y-auto custom-scroll py-2">
+        <article class="letter-card rounded-[2rem] px-6 sm:px-12 md:px-14 py-8 sm:py-12">
+
+            <!-- Header (English LTR) -->
+            <header class="text-center pb-6 mb-7 border-b border-[#ec7fa0]/30">
+                <h2 dir="ltr" class="font-playfair font-semibold text-2xl sm:text-4xl md:text-[2.6rem] text-[#7a213b] leading-tight mb-2">
+                    A new chapter of our journey
+                </h2>
+                <p dir="ltr" class="font-playfair italic text-lg sm:text-2xl text-[#c94c72]">
+                    To my love 💘
+                </p>
+            </header>
+
+            <!-- Letter Body -->
+            <section class="space-y-6 text-right">
+                <!-- Arabic Part 1 (RTL) -->
+                <div class="font-cairo text-[1.08rem] sm:text-xl leading-[2.05] text-[#4a1727] font-medium space-y-4">
+                    <p>
+                        كل عام وانتي اجمل بداية<br>
+                        ياحبيبي وقلبي نوني
+                    </p>
+                    <p>
+                        ان شاء الله كل ايامنا تكون سعادة وضحك وفرحة وحب وحنان ياروحي<br>
+                        اشكر الله واحمدو ع نعمتكي بحياتي بـكل يوم مر بالسنة الي فاتت وبكل ثانية قضيتوها معاكي يافرحتي وحبيبي ويااحلى شي بحياتي<br>
+                        ان شاء الله بكل يوم اشوفكي فرحانةة اكثر من الي قبلو ومتفوقة ومرتاحة بدراستكي ونحقق احلامكي سوا ونحقق حلمي الي هو زواجنا 🥹<br>
+                        احبكي ياقمري انت نونايتي الثغيلة
+                    </p>
+                </div>
+
+                <!-- English Part (LTR) in Soft Baby-Pink Quote Card -->
+                <div dir="ltr" class="en-callout rounded-2xl p-5 sm:p-7 text-left font-playfair text-[1.06rem] sm:text-xl leading-[1.85] my-7">
+                    Happy New Year my love. As we step into a new chapter together u&amp;I, I just want you to know how deeply I love the light you bring into my life, just like a moon in the darkest night, just like a star shining in the middle of an empty space. Every moment with u feels like home. My heart is always right beside you or I should say you are my heart?? In sha Allah it's a year that brings us one step closer to everything we’re building together Nonii.
+                </div>
+
+                <!-- Arabic Part 2 (RTL) -->
+                <div class="font-cairo text-[1.08rem] sm:text-xl leading-[2.05] text-[#4a1727] font-medium space-y-3">
+                    <p>
+                        انيهينا السنة باحلى وج بالكوكب وياربي كل سنيني تنتهي بهذا الوج اللطيف الرهيب ام الملامح الرقيقة 🥹<br>
+                        اعجز عن وصف أي شي والله عيونكي ولا خشمكي ولا شكل وجكي ولا ثمكي ولا صوتكي وصوت ضحكتكي الحوي ؟ كل جزء منكي يصيح انا احلى والله<br>
+                        ياربي كل سنيني تنتهي بهذا الوج ولحد اخر يوم بعمري لا انحرم منو والله يرزقني شوفتو بالجنة يارببب.
+                    </p>
+                    <p dir="ltr" class="font-playfair italic text-center text-xl sm:text-2xl text-[#7a213b] pt-2">
+                        Always and forever
+                    </p>
+                    <p class="text-center text-xl sm:text-2xl font-bold text-[#7a213b]">
+                        اعشقكي نبأ 💘
+                    </p>
+                </div>
+
+                <!-- Cute Sticker placed right below "اعشقكي نبأ 💘" -->
+                <img src="sticker.webp" alt="Cute hugging cats sticker" class="end-sticker" />
+            </section>
+
+            <!-- Bottom Interactive Buttons -->
+            <div class="flex items-center justify-center flex-wrap gap-4 mt-9 pt-2">
+                <button id="love-btn" type="button"
+                    class="btn-love inline-flex items-center justify-center px-9 py-3.5 rounded-full font-cairo font-bold text-lg sm:text-xl cursor-pointer">
+                    احبك
+                </button>
+                <button id="hate-btn" type="button"
+                    class="btn-hate inline-flex items-center justify-center px-9 py-3.5 rounded-full font-cairo font-bold text-lg sm:text-xl cursor-pointer">
+                    اكرهت
+                </button>
+            </div>
+
+            <!-- Interactive Reaction Message -->
+            <div id="reaction-box" class="min-h-[2.25rem] mt-4 text-center font-cairo font-bold text-lg sm:text-xl text-[#9e2d4f]"></div>
+
+            <!-- Footer: ONLY "2027" -->
+            <footer class="mt-7 pt-5 border-t border-[#ec7fa0]/30 text-center">
+                <span dir="ltr" class="font-playfair font-semibold text-xl sm:text-2xl tracking-[0.2em] text-[#7a213b]">
+                    2027
+                </span>
+            </footer>
+        </article>
+    </main>
+
+    <script>
+        /* =========================================================
+           Interactive Screen Transition & Buttons
+        ========================================================= */
+        const introScreen = document.getElementById('intro-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const openBtn = document.getElementById('open-btn');
+        const loveBtn = document.getElementById('love-btn');
+        const hateBtn = document.getElementById('hate-btn');
+        const reactionBox = document.getElementById('reaction-box');
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('music-toggle');
+
+        function startMusicFromTimestamp() {
+            if (!bgMusic) return;
+            try {
+                bgMusic.currentTime = 82; // 1:22
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        musicToggle.textContent = '⏸️';
+                    }).catch(() => {
+                        musicToggle.textContent = '🎵';
+                    });
+                }
+            } catch (err) {
+                musicToggle.textContent = '🎵';
+            }
+        }
+
+        musicToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (bgMusic.paused) {
+                bgMusic.play().then(() => {
+                    musicToggle.textContent = '⏸️';
+                }).catch(() => {});
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵';
+            }
+        });
+
+        openBtn.addEventListener('click', () => {
+            // Start song at 1:22 smoothly on iPad Safari user tap
+            startMusicFromTimestamp();
+
+            // Soft pink/white/rose-gold celebratory burst
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            launchBurst(cx, cy, 75);
+            setTimeout(() => launchBurst(window.innerWidth * 0.24, window.innerHeight * 0.28, 40), 250);
+            setTimeout(() => launchBurst(window.innerWidth * 0.76, window.innerHeight * 0.28, 40), 450);
+
+            introScreen.style.opacity = '0';
+            introScreen.style.transform = 'scale(0.94)';
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                messageScreen.classList.remove('hidden');
+                musicToggle.classList.remove('hidden');
+                musicToggle.classList.add('inline-flex');
+            }, 420);
+        });
+
+        function showReaction(text) {
+            reactionBox.textContent = text;
+            reactionBox.classList.remove('reaction-pop');
+            void reactionBox.offsetWidth; // trigger reflow for replay
+            reactionBox.classList.add('reaction-pop');
+        }
+
+        loveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showReaction('💘 أحبكي أكثر يا قمر 2027');
+            spawnHeartsAt(e.clientX, e.clientY, 10);
+            launchBurst(e.clientX, e.clientY, 32);
+        });
+
+        hateBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showReaction('اتث اوتيه اي لوف يو فور بوث اوف اس');
+            spawnHeartsAt(e.clientX, e.clientY, 4);
+        });
+
+        // Soft heart effect when tapping the background
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            spawnHeartsAt(e.clientX, e.clientY, 2);
+        });
+
+        function spawnHeartsAt(x, y, count = 2) {
+            const emojis = ['💘', '❤️', '🌸', '💕', '✨'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'tap-heart';
+                heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const ox = (Math.random() - 0.5) * 80;
+                const oy = (Math.random() - 0.5) * 40;
+                heart.style.left = `${x + ox}px`;
+                heart.style.top = `${y + oy}px`;
+                heart.style.animationDuration = `${1.05 + Math.random() * 0.55}s`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1700);
+            }
+        }
+
+        /* =========================================================
+           Background Canvas: Falling Rose Petals, Sparkles & Bursts
+           (Strictly Pink / White / Rose-Gold — NO Purple)
+        ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0, height = 0;
+        let petals = [];
+        let sparkles = [];
+        let bursts = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initAmbient();
+        }
+
+        function initAmbient() {
+            petals = [];
+            const petalCount = Math.min(30, Math.max(18, Math.floor(width / 46)));
+            const petalColors = ['rgba(247, 168, 190, 0.72)', 'rgba(255, 255, 255, 0.85)', 'rgba(236, 127, 160, 0.52)'];
+            for (let i = 0; i < petalCount; i++) {
+                petals.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: 5 + Math.random() * 6,
+                    vy: 0.45 + Math.random() * 0.8,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: (Math.random() - 0.5) * 0.025,
+                    color: petalColors[Math.floor(Math.random() * petalColors.length)]
+                });
+            }
+
+            sparkles = [];
+            const sparkleCount = Math.min(90, Math.floor((width * height) / 12000));
+            for (let i = 0; i < sparkleCount; i++) {
+                sparkles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.8 + 0.6,
+                    alpha: Math.random(),
+                    speed: 0.008 + Math.random() * 0.015,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+        }
+
+        function launchBurst(x, y, count = 40) {
+            const colors = ['#ffffff', '#ffe4ec', '#f7a8be', '#ec7fa0', '#c94c72'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = 1.6 + Math.random() * 4.4;
+                bursts.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2 + Math.random() * 2.8,
+                    alpha: 1,
+                    decay: 0.013 + Math.random() * 0.012,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function drawPetal(p) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(p.size, -p.size, p.size * 1.4, 0);
+            ctx.quadraticCurveTo(p.size, p.size, 0, 0);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Sparkles
+            for (const s of sparkles) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            // Falling rose petals
+            for (const p of petals) {
+                p.y += p.vy;
+                p.x += p.vx + Math.sin(p.angle) * 0.25;
+                p.angle += p.spin;
+                if (p.y > height + 20) {
+                    p.y = -20;
+                    p.x = Math.random() * width;
+                }
+                if (p.x > width + 20) p.x = -20;
+                if (p.x < -20) p.x = width + 20;
+                drawPetal(p);
+            }
+
+            // Celebratory bursts
+            for (let i = bursts.length - 1; i >= 0; i--) {
+                const b = bursts[i];
+                b.x += b.vx;
+                b.y += b.vy;
+                b.vy += 0.04;
+                b.alpha -= b.decay;
+                if (b.alpha <= 0) {
+                    bursts.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+                ctx.fillStyle = b.color;
+                ctx.globalAlpha = b.alpha;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = () => {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
